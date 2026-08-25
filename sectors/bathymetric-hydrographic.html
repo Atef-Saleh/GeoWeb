@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bathymetric / Hydrographic Survey — Geograph Survey Studies Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/common.css">
+<link rel="stylesheet" href="../css/sector-detail.css">
+<link rel="stylesheet" href="../css/lightbox.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <img src="../assets/brand/geograph-emblem.png" alt="Geograph" class="logo-mark">
+      <small>SURVEY STUDIES CO.</small>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="../home.html">Home</a></li>
+        <li><a href="../services.html">Services</a></li>
+        <li><a href="../sectors.html" class="active">Sectors</a></li>
+        <li><a href="../faq.html">FAQ</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="sct-hero">
+  <img class="sct-hero-bg" src="../assets/sectors/bathymetric-hydrographic.jpg" alt="Bathymetric / Hydrographic Survey">
+  <div class="wrap sct-hero-inner">
+    <a class="sct-back mono" href="../sectors.html">← All sectors</a>
+    <div class="eyebrow mono">Marine &amp; water</div>
+    <h1>Bathymetric / Hydrographic Survey</h1>
+  </div>
+</section>
+
+<section class="sct-detail">
+  <div class="wrap sct-detail-grid">
+    <p class="sct-detail-text">Geograph Co. provides professional Hydrographic Survey services for marine, coastal, reservoir, dam, and water infrastructure projects — mapping water depths, underwater terrain, seabed features, and submerged structures for engineering design, dredging, ports, and navigation.</p>
+    <div class="sct-tags">
+      <span>Motraba Dam, KSA</span>
+      <span>Al-Wehda Dam, Irbid</span>
+      <span>DISI Water Project (~500 km)</span>
+      <span>Royal Yacht Club &amp; Ayla Beach, Aqaba</span>
+      <span>New Southern Port, Aqaba</span>
+    </div>
+  </div>
+</section>
+
+<section class="sct-gallery-section">
+  <div class="wrap">
+    <div class="eyebrow mono">From the field</div>
+    <h2>Project photos.</h2>
+    <div class="sct-marquee-viewport">
+      <div class="sct-marquee-track" id="photoMarquee"></div>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+  <button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous photo">
+    <svg viewBox="0 0 24 24"><path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <img class="lightbox-img" id="lightboxImg" alt="Geograph project photo">
+  <button class="lightbox-arrow next" id="lightboxNext" aria-label="Next photo">
+    <svg viewBox="0 0 24 24"><path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="lightbox-counter mono" id="lightboxCounter"></div>
+</div>
+
+<section class="sct-pager">
+  <div class="wrap sct-pager-grid">
+    <a class="sct-pager-link prev" href="infrastructure-sewer.html">
+      <span class="mono">← Previous</span>
+      <strong>Infrastructure &amp; Sewer Projects</strong>
+    </a>
+    <a class="sct-pager-link next" href="uav-surveying.html">
+      <span class="mono">Next →</span>
+      <strong>UAV Surveying &amp; Reality Capture</strong>
+    </a>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo"><img src="../assets/brand/geograph-emblem.png" alt="Geograph" class="logo-mark footer-mark"></div>
+        <p class="about">Precision surveying and spatial intelligence across the Middle East and Africa since 1995.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="../services.html">Services</a></li>
+          <li><a href="../sectors.html">Sectors</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Coverage</h4>
+        <a href="../contact.html" class="footer-map">
+          <img src="../assets/contact/coverage-map.png" alt="Geograph regional coverage map" loading="lazy">
+        </a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Amman, Jordan</li>
+          <li><a href="mailto:info@geograph-co.com">info@geograph-co.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Certification</h4>
+        <a href="../assets/certifications/iso-9001-certificate.pdf" target="_blank" rel="noopener" class="footer-iso-badge">
+          <img src="../assets/brand/iso-9001-logo.png" alt="ISO 9001:2015 Certified" loading="lazy">
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GEOGRAPH SURVEY STUDIES CO.</span>
+      <a href="../assets/certifications/iso-9001-certificate.pdf" target="_blank" rel="noopener" class="footer-iso-link">ISO 9001:2015 CERTIFIED</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const PHOTO_IMAGES = ["bathy-01.jpg","bathy-02.jpg"];
+  const PHOTO_BASE = "../assets/projects/bathymetric-hydrographic/";
+</script>
+<script src="../js/photo-lightbox.js"></script>
+<script src="../js/nav.js"></script>
+</body>
+</html>
