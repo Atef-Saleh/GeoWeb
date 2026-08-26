@@ -43,7 +43,7 @@
 }
 .sector-learn{
   display:inline-flex; align-items:center; gap:8px;
-  font-family:'JetBrains Mono',monospace; font-size:10px;
+  font-family:'Satoshi',monospace; font-size:10px;
   letter-spacing:.05em; text-transform:uppercase;
   color:rgba(247,248,246,.85);
 }

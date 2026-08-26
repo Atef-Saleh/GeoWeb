@@ -75,18 +75,18 @@ a.info-item:hover{background:rgba(247,248,246,.06);}
 a.info-item::after{
   content:"↗";
   position:absolute; top:16px; right:18px;
-  font-family:'JetBrains Mono',monospace; font-size:12px;
+  font-family:'Satoshi',monospace; font-size:12px;
   color:var(--accent); opacity:.75;
   transition:opacity .2s;
 }
 a.info-item:hover::after{opacity:1;}
 .i-label{
-  font-family:'JetBrains Mono',monospace;
+  font-family:'Satoshi',monospace;
   font-size:11px; text-transform:uppercase; letter-spacing:.08em;
   color:rgba(247,248,246,.62); margin-bottom:6px;
 }
 .i-value{
-  font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:700;
+  font-family:'Satoshi',sans-serif; font-size:16px; font-weight:700;
   color:#fff;
 }
 a.info-item:hover .i-value{color:var(--accent);}
