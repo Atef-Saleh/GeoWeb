@@ -93,13 +93,19 @@ a.info-item:hover .i-value{color:var(--accent);}
 
 /* ---------- responsive ---------- */
 @media (max-width:920px){
-  .contact-hero{min-height:0; display:block;}
-  .contact-hero-bg{top:0; left:0; right:0; bottom:auto; height:440px;}
-  .contact-hero::before{top:0; left:0; right:0; bottom:auto; height:440px;}
+  .contact-hero{min-height:0; display:block; background:var(--ink);}
+  .contact-hero-bg{
+    position:relative; inset:auto;
+    width:100%; height:auto; aspect-ratio:16/9;
+    object-fit:cover;
+    display:block;
+  }
+  .contact-hero::before{display:none;}
   .contact-hero::after{display:none;}
   .contact-hero-inner{
-    padding:100px 32px 24px;
-    min-height:440px;
+    position:relative;
+    padding:24px 32px 24px;
+    min-height:0;
     box-sizing:border-box;
   }
   .contact-info-strip{position:static; margin-top:0; background:var(--ink);}
