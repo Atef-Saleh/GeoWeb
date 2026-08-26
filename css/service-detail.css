@@ -48,7 +48,7 @@
 .svc-pager-link.prev{border-right:1px solid var(--line); align-items:flex-start; text-align:left;}
 .svc-pager-link.next{align-items:flex-end; text-align:right;}
 .svc-pager-link span{font-size:11px; color:var(--steel); text-transform:uppercase; letter-spacing:.08em;}
-.svc-pager-link strong{font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:600;}
+.svc-pager-link strong{font-family:'Satoshi',sans-serif; font-size:17px; font-weight:600;}
 
 @media (max-width:560px){
   .svc-pager-grid{grid-template-columns:1fr;}

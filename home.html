@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Geograph Survey Studies Co. — Precision Surveying &amp; Spatial Intelligence</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/common.css">
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/project-selector.css">
@@ -15,10 +13,7 @@
 
 <header>
   <div class="wrap nav">
-    <div class="logo">
-      <img src="assets/brand/geograph-emblem.png" alt="Geograph" class="logo-mark">
-      <small>SURVEY STUDIES CO.</small>
-    </div>
+    <a href="home.html" class="logo" aria-label="Geograph home"><img src="assets/brand/geograph-emblem.png" alt="Geograph" class="logo-mark"><small>SURVEY STUDIES CO.</small></a>
     <nav>
       <ul>
         <li><a href="home.html" class="active">Home</a></li>
@@ -45,9 +40,12 @@
   <div class="hero-stats">
     <div class="wrap">
       <div class="hero-stats-card">
-        <div class="stat"><div class="num mono">1995</div><div class="label">Founded</div></div>
+        <div class="stat stat-founded">
+          <div class="num mono"><span class="odometer" id="foundedOdometer" data-target="1995" aria-label="1995"></span></div>
+          <div class="label founded-label">Founded</div>
+        </div>
         <a class="stat stat-link" href="assets/certifications/iso-9001-certificate.pdf" target="_blank" rel="noopener" aria-label="View ISO 9001 certificate (PDF)"><div class="num mono">ISO 9001</div><div class="label">Certified since 2019</div></a>
-        <div class="stat"><div class="num mono">30+</div><div class="label">Years in the field</div></div>
+        <div class="stat"><div class="num mono" id="yearsCounter" data-target="30" data-suffix="+">0+</div><div class="label">Years in the field</div></div>
         <div class="stat"><div class="num mono">MENA</div><div class="label">Regional coverage</div></div>
         <a class="stat stat-link" href="assets/profile/geograph-company-profile.pdf" target="_blank" rel="noopener" aria-label="View company profile (PDF)"><div class="num mono">PROFILE</div><div class="label">Company brochure</div></a>
       </div>
@@ -61,8 +59,8 @@
   <div class="ceo-copy">
       <span class="ceo-quote-mark" aria-hidden="true">&ldquo;</span>
       <div class="eyebrow mono">CEO Welcome</div>
-      <h2>Message from the CEO</h2>
-      <blockquote>“We consider it a privilege to serve you.”</blockquote>
+      <h2>Message from the <span class="ceo-gold">CEO</span></h2>
+      <blockquote id="ceoQuote" data-quote="We consider it a privilege to serve you." aria-label="We consider it a privilege to serve you."><span class="ceo-quote-type"></span><span class="ceo-quote-cursor" aria-hidden="true"></span></blockquote>
       <p>Welcome to the Geograph Surveying &amp; Mapping Co. website. Thank you for your interest in our services.</p>
       <p>Since our establishment in 1995 with the core objective of providing land surveying, mapping, and related services, Geograph has come a long way. Through continuous growth and expansion, each step forward has empowered us to better fulfill our purpose: becoming one of the leading surveying companies in Jordan by embracing emerging technologies and mastering new skills.</p>
       <p>Looking ahead, we remain focused on accelerating our strategic growth while continually strengthening the quality of our services. We are fully dedicated to delivering the highest standards of work, on time and at competitive prices.</p>

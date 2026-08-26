@@ -48,7 +48,7 @@
 .sct-detail-text{font-size:17px; color:var(--ink); line-height:1.75; margin-bottom:28px;}
 .sct-tags{display:flex; flex-wrap:wrap; gap:8px;}
 .sct-tags span{
-  font-family:'JetBrains Mono',monospace; font-size:11.5px;
+  font-family:'Satoshi',monospace; font-size:11.5px;
   padding:6px 12px; border:1px solid var(--line); color:var(--steel);
 }
 
@@ -94,7 +94,7 @@
 .sct-pager-link.prev{border-right:1px solid var(--line); align-items:flex-start; text-align:left;}
 .sct-pager-link.next{align-items:flex-end; text-align:right;}
 .sct-pager-link span{font-size:11px; color:var(--steel); text-transform:uppercase; letter-spacing:.08em;}
-.sct-pager-link strong{font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:600;}
+.sct-pager-link strong{font-family:'Satoshi',sans-serif; font-size:17px; font-weight:600;}
 
 @media (max-width:560px){
   .sct-pager-grid{grid-template-columns:1fr;}

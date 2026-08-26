@@ -78,8 +78,58 @@ const panelBg = document.getElementById("panelBg");
 const listEl = document.getElementById("selectorList");
 const tagsEl = document.getElementById("activeTags");
 const projMarqueeTrack = document.getElementById("activeMarquee");
+const projSection = document.querySelector(".proj-selector-section");
 
 let activeIndex = 0;
+
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function setPanelContent(cat) {
+  panelEyebrow.textContent = cat.eyebrow;
+  panelTitle.textContent = cat.title;
+  panelDesc.textContent = cat.desc;
+}
+
+function setPanelBackground(cat, animate) {
+  if (!panelBg) return;
+
+  const src = cat.bg;
+  const alt = cat.title;
+
+  if (!animate || prefersReducedMotion() || !panelBg.querySelector("img")) {
+    panelBg.innerHTML = `<img src="${src}" alt="${alt}" class="is-active">`;
+    return;
+  }
+
+  const current = panelBg.querySelector("img.is-active");
+  const next = document.createElement("img");
+  next.src = src;
+  next.alt = alt;
+  panelBg.appendChild(next);
+
+  requestAnimationFrame(() => {
+    next.classList.add("is-active");
+    if (current) current.classList.add("is-leaving");
+  });
+
+  setTimeout(() => {
+    panelBg.querySelectorAll("img.is-leaving").forEach((img) => img.remove());
+  }, 650);
+}
+
+function setTagsAndMarquee(cat) {
+  if (tagsEl) {
+    tagsEl.innerHTML = cat.tags.map((t) => `<span class="proj-tag">${t}</span>`).join("");
+  }
+  if (projMarqueeTrack) {
+    let imgs = cat.images.slice();
+    while (imgs.length < 8) imgs = imgs.concat(cat.images);
+    const build = () => imgs.map((f) =>
+      `<div class="proj-tile"><img src="${cat.base}${f}" alt="${cat.title} photo" loading="lazy"></div>`
+    ).join("");
+    projMarqueeTrack.innerHTML = build() + build();
+  }
+}
 
 function renderList() {
   listEl.innerHTML = PROJECT_CATEGORIES.map((cat, i) => `
@@ -96,31 +146,27 @@ function renderList() {
   });
 }
 
-function renderPanel() {
+function renderPanel(animate = false) {
   const cat = PROJECT_CATEGORIES[activeIndex];
-  panelEyebrow.textContent = cat.eyebrow;
-  panelTitle.textContent = cat.title;
-  panelDesc.textContent = cat.desc;
-  panelBg.innerHTML = `<img src="${cat.bg}" alt="${cat.title}">`;
-
-  // tags + photo strip are optional — some pages (e.g. the home teaser) only show the selector itself
-  if (tagsEl) {
-    tagsEl.innerHTML = cat.tags.map((t) => `<span class="proj-tag">${t}</span>`).join("");
-  }
-  if (projMarqueeTrack) {
-    let imgs = cat.images.slice();
-    while (imgs.length < 8) imgs = imgs.concat(cat.images);
-    const build = () => imgs.map((f) =>
-      `<div class="proj-tile"><img src="${cat.base}${f}" alt="${cat.title} photo" loading="lazy"></div>`
-    ).join("");
-    projMarqueeTrack.innerHTML = build() + build();
-  }
+  setPanelContent(cat);
+  setTagsAndMarquee(cat);
+  setPanelBackground(cat, animate && !prefersReducedMotion());
 }
 
 function selectCategory(i) {
+  if (i === activeIndex) return;
   activeIndex = i;
   [...listEl.children].forEach((btn, idx) => btn.classList.toggle("active", idx === i));
-  renderPanel();
+  renderPanel(true);
+}
+
+function revealProjSection() {
+  projSection?.classList.add("is-visible");
+  if (prefersReducedMotion()) {
+    projSection?.classList.add("has-entered");
+  } else {
+    setTimeout(() => projSection?.classList.add("has-entered"), 1200);
+  }
 }
 
 const panelEl = document.querySelector(".proj-panel");
@@ -128,6 +174,25 @@ if (panelEl) {
   panelEl.addEventListener("dblclick", () => {
     window.location.href = `sectors/${PROJECT_CATEGORIES[activeIndex].slug}.html`;
   });
+}
+
+if (projSection) {
+  if (prefersReducedMotion()) {
+    revealProjSection();
+  } else if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          revealProjSection();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+    );
+    observer.observe(projSection);
+  } else {
+    revealProjSection();
+  }
 }
 
 if (listEl) {
@@ -139,6 +204,6 @@ if (listEl) {
   renderPanel();
 
   if (hashIndex >= 0) {
-    document.querySelector(".proj-selector-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    projSection?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }

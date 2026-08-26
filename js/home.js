@@ -1,3 +1,184 @@
+/* ---- founded odometer (hero stats) ---- */
+const foundedOdometer = document.getElementById("foundedOdometer");
+const foundedStat = document.querySelector(".stat-founded");
+
+function buildOdometer(el) {
+  const target = String(el.dataset.target || "1995");
+  el.innerHTML = [...target].map((digit) => `
+    <span class="odometer-digit" data-target="${digit}">
+      <span class="odometer-roll">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<span>${n}</span>`).join("")}</span>
+    </span>
+  `).join("");
+}
+
+function animateFoundedOdometer() {
+  if (!foundedOdometer || foundedOdometer.dataset.started === "true") return;
+  foundedOdometer.dataset.started = "true";
+
+  const digits = [...foundedOdometer.querySelectorAll(".odometer-digit")];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reducedMotion) {
+    digits.forEach((digitEl) => {
+      const roll = digitEl.querySelector(".odometer-roll");
+      const target = parseInt(digitEl.dataset.target, 10);
+      roll.style.transform = `translateY(-${target * 1.15}em)`;
+    });
+    foundedStat?.classList.add("is-complete");
+    return;
+  }
+
+  const stagger = 120;
+  const rollDuration = 1350;
+  const lastIndex = digits.length - 1;
+
+  digits.forEach((digitEl, i) => {
+    const roll = digitEl.querySelector(".odometer-roll");
+    const target = parseInt(digitEl.dataset.target, 10);
+
+    setTimeout(() => {
+      roll.classList.add("is-rolling");
+      roll.style.transform = `translateY(-${target * 1.15}em)`;
+
+      if (i === lastIndex) {
+        setTimeout(() => {
+          foundedOdometer.classList.add("is-flash");
+          foundedStat?.classList.add("is-complete");
+          setTimeout(() => foundedOdometer.classList.remove("is-flash"), 450);
+        }, rollDuration);
+      }
+    }, i * stagger);
+  });
+}
+
+if (foundedOdometer) {
+  buildOdometer(foundedOdometer);
+}
+
+/* ---- years counter (hero stats) ---- */
+const yearsCounter = document.getElementById("yearsCounter");
+
+function startHeroStatsAnimations() {
+  animateFoundedOdometer();
+  animateYearsCounter();
+}
+
+function animateYearsCounter() {
+  if (!yearsCounter || yearsCounter.dataset.started === "true") return;
+  yearsCounter.dataset.started = "true";
+
+  const target = parseInt(yearsCounter.dataset.target, 10) || 30;
+  const suffix = yearsCounter.dataset.suffix || "+";
+  const duration = 1800;
+
+  function setValue(n) {
+    yearsCounter.textContent = n + suffix;
+  }
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setValue(target);
+    return;
+  }
+
+  const startDelay = 900;
+  setTimeout(() => {
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(eased * target));
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }, startDelay);
+}
+
+const statsSection = document.querySelector(".hero-stats");
+if (statsSection && (foundedOdometer || yearsCounter)) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    startHeroStatsAnimations();
+  } else if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          startHeroStatsAnimations();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(statsSection);
+  } else {
+    startHeroStatsAnimations();
+  }
+}
+
+/* ---- CEO welcome entrance ---- */
+const ceoSection = document.querySelector(".ceo");
+if (ceoSection) {
+  const ceoQuote = document.getElementById("ceoQuote");
+  const quoteText = ceoQuote?.dataset.quote || "";
+  const quoteTypeEl = ceoQuote?.querySelector(".ceo-quote-type");
+  const quoteCursorEl = ceoQuote?.querySelector(".ceo-quote-cursor");
+
+  function finishQuote() {
+    ceoSection.classList.add("ceo-quote-done");
+    quoteCursorEl?.classList.add("is-done");
+  }
+
+  function startCeoQuoteTypewriter() {
+    if (!quoteTypeEl || !quoteText) {
+      finishQuote();
+      return;
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      quoteTypeEl.textContent = quoteText;
+      finishQuote();
+      return;
+    }
+
+    let index = 0;
+    const charDelay = 46;
+    const startDelay = 900;
+
+    setTimeout(() => {
+      function typeNext() {
+        quoteTypeEl.textContent = quoteText.slice(0, index);
+        if (index < quoteText.length) {
+          index += 1;
+          setTimeout(typeNext, charDelay);
+        } else {
+          finishQuote();
+        }
+      }
+      typeNext();
+    }, startDelay);
+  }
+
+  const showCeo = () => {
+    ceoSection.classList.add("is-visible");
+    startCeoQuoteTypewriter();
+  };
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    showCeo();
+  } else if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          showCeo();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+    );
+    observer.observe(ceoSection);
+  } else {
+    showCeo();
+  }
+}
+
 const CLIENT_LOGOS = [
   "royal-marine.png","jor-post.png","egis.png","systra.png","parson.png",
   "daewoo.png","jt.png","alkarmi.png","dar.png","potash-company.png",
