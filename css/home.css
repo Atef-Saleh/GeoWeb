@@ -214,35 +214,10 @@
   user-select:none;
 }
 .ceo-copy .eyebrow{position:relative; color:var(--accent);}
-.ceo-gold,
-.ceo-sign .name,
-.ceo-sign .role{
-  background:linear-gradient(
-    105deg,
-    #9a7224 0%,
-    #c9972e 16%,
-    #f0d878 30%,
-    #ffe9a8 42%,
-    #fff6d6 50%,
-    #ffe9a8 58%,
-    #f0d878 70%,
-    #c9972e 84%,
-    #9a7224 100%
-  );
-  background-size:220% auto;
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  -webkit-text-fill-color:transparent;
-  animation:ceo-gold-shine 3.8s linear infinite;
-}
 .ceo-copy h2{
   position:relative;
   color:#fff; font-size:clamp(24px,2.8vw,32px); font-weight:600;
   margin:14px 0 18px;
-}
-.ceo-copy h2 .ceo-gold{
-  font-weight:700;
 }
 .ceo-copy blockquote{
   position:relative;
@@ -250,100 +225,11 @@
   font-style:italic;
   font-size:21px; font-weight:500; line-height:1.5;
   color:#fff; margin-bottom:24px;
-  min-height:3.2em;
-}
-.ceo-quote-cursor{
-  display:inline-block;
-  width:2px; height:1.05em;
-  margin-left:3px;
-  background:var(--accent);
-  vertical-align:-2px;
-  animation:ceo-cursor-blink .85s step-end infinite;
-}
-.ceo-quote-cursor.is-done{
-  animation:none;
-  opacity:0;
-}
-@keyframes ceo-cursor-blink{
-  0%,100%{opacity:1;}
-  50%{opacity:0;}
 }
 .ceo-copy p{position:relative; color:rgba(247,248,246,.72); font-size:15px; line-height:1.75; margin-bottom:16px; max-width:560px;}
 .ceo-sign{position:relative; margin-top:24px;}
-.ceo-sign .name{
-  font-family:'Satoshi',sans-serif;
-  font-weight:700; font-size:17px;
-}
-.ceo-sign .role{
-  font-family:'Satoshi',monospace;
-  font-size:12px;
-  text-transform:uppercase; letter-spacing:.06em;
-}
-@keyframes ceo-gold-shine{
-  0%{background-position:220% center;}
-  100%{background-position:-220% center;}
-}
-
-/* CEO entrance animation */
-.ceo-bg-glow{
-  opacity:0;
-  transition:opacity 1.2s ease .1s;
-}
-.ceo-photo{
-  opacity:0;
-  transform:translateX(48px);
-  transition:opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1);
-}
-.ceo-quote-mark,
-.ceo-copy .eyebrow,
-.ceo-copy h2,
-.ceo-copy blockquote,
-.ceo-copy p,
-.ceo-sign{
-  opacity:0;
-  transform:translateY(28px);
-  transition:opacity .65s ease, transform .65s cubic-bezier(.22,1,.36,1);
-}
-.ceo-quote-mark{transform:scale(.88); transition-duration:.8s;}
-
-.ceo.is-visible .ceo-bg-glow{opacity:1;}
-.ceo.is-visible .ceo-photo{
-  opacity:1;
-  transform:translateX(0);
-  transition-delay:.05s;
-}
-.ceo.is-visible .ceo-quote-mark{
-  opacity:1;
-  transform:scale(1);
-  transition-delay:.15s;
-}
-.ceo.is-visible .ceo-copy .eyebrow{opacity:1; transform:translateY(0); transition-delay:.22s;}
-.ceo.is-visible .ceo-copy h2{opacity:1; transform:translateY(0); transition-delay:.34s;}
-.ceo.is-visible .ceo-copy blockquote{opacity:1; transform:translateY(0); transition-delay:.46s;}
-.ceo.is-visible.ceo-quote-done .ceo-copy p:nth-of-type(1){opacity:1; transform:translateY(0); transition-delay:.08s;}
-.ceo.is-visible.ceo-quote-done .ceo-copy p:nth-of-type(2){opacity:1; transform:translateY(0); transition-delay:.2s;}
-.ceo.is-visible.ceo-quote-done .ceo-copy p:nth-of-type(3){opacity:1; transform:translateY(0); transition-delay:.32s;}
-.ceo.is-visible.ceo-quote-done .ceo-copy p:nth-of-type(4){opacity:1; transform:translateY(0); transition-delay:.44s;}
-.ceo.is-visible.ceo-quote-done .ceo-sign{opacity:1; transform:translateY(0); transition-delay:.56s;}
-
-@media (prefers-reduced-motion: reduce){
-  .ceo-bg-glow,
-  .ceo-photo,
-  .ceo-quote-mark,
-  .ceo-copy .eyebrow,
-  .ceo-copy h2,
-  .ceo-copy blockquote,
-  .ceo-copy p,
-  .ceo-sign{
-    opacity:1;
-    transform:none;
-    transition:none;
-  }
-  .ceo-quote-cursor{display:none;}
-  .ceo-gold,
-  .ceo-sign .name,
-  .ceo-sign .role{animation:none; background-position:center center;}
-}
+.ceo-sign .name{font-family:'Satoshi',sans-serif; font-weight:700; font-size:17px; color:#fff;}
+.ceo-sign .role{font-family:'Satoshi',monospace; font-size:12px; color:var(--accent); text-transform:uppercase; letter-spacing:.06em;}
 
 /* ---------- shared section-top (services/projects/gallery teasers) ---------- */
 .section-top{
@@ -477,8 +363,7 @@
 /* ---------- responsive ---------- */
 @media (max-width:920px){
   .ceo{display:block; min-height:0;}
-  .ceo-photo{position:relative; width:100%; height:420px; inset:auto; transform:translateY(36px);}
-  .ceo.is-visible .ceo-photo{transform:translateY(0);}
+  .ceo-photo{position:relative; width:100%; height:420px; inset:auto;}
   .ceo-photo::after{background:linear-gradient(0deg, #0d1420 0%, transparent 22%);}
   .ceo-copy{max-width:none; padding:40px 24px 56px;}
   .ceo-quote-mark{top:-30px; font-size:110px;}
