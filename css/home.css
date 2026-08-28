@@ -148,8 +148,8 @@
 .stat-link:hover .num{color:var(--accent);}
 .stat-link::after{
   content:"↗";
-  position:absolute; top:16px; right:16px;
-  font-family:'Satoshi',monospace; font-size:12px;
+  position:absolute; top:14px; right:16px;
+  font-family:'Satoshi',monospace; font-size:22px;
   color:var(--accent); opacity:.75;
   transition:opacity .2s;
 }
@@ -248,21 +248,14 @@
   position:relative; display:block;
   aspect-ratio:3/4; overflow:hidden;
   background:var(--card);
+  isolation:isolate;
 }
 .hs-card img{
   width:100%; height:100%; object-fit:cover; display:block;
+  filter:grayscale(1) sepia(.65) saturate(1.5) hue-rotate(-8deg) brightness(.95);
   transition:transform .5s ease;
 }
 .hs-card:hover img{transform:scale(1.08);}
-.hs-card::before{
-  content:"";
-  position:absolute; inset:0;
-  background:var(--accent);
-  mix-blend-mode:color;
-  opacity:.5;
-  transition:opacity .3s ease;
-}
-.hs-card:hover::before{opacity:.2;}
 .hs-card::after{
   content:"";
   position:absolute; inset:0;
