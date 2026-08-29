@@ -47,7 +47,7 @@ const PROJECT_CATEGORIES = [
     tags: ["Libya, Sudan & Egypt (1,200 km)", "Jubailah, KSA (520 km)", "Refinery Road, Lobito, Angola", "Amman Ring Road", "Phosphate Railway, Aqaba & Safi"],
     bg: "assets/sectors/road-railway.jpg",
     base: "assets/projects/road-railway/",
-    images: ["road-01.jpg","road-02.jpg","road-03.jpg","road-04.jpg"],
+    images: ["road-01.jpg","road-02.jpg","road-03.jpg","road-04.jpg","road-05.jpg","road-06.jpg"],
   },
   {
     slug: "infrastructure-sewer",
@@ -57,7 +57,7 @@ const PROJECT_CATEGORIES = [
     tags: ["Irbid (600 km)", "Salt (230 km)", "Northern Jordan Valley — USAID", "BRT Amman, Zarqa, Sweileh & Al Istiklal"],
     bg: "assets/sectors/infrastructure-sewer.jpg",
     base: "assets/projects/infrastructure-sewer/",
-    images: ["infra-01.jpg","infra-02.jpg","infra-03.jpg"],
+    images: ["infra-01.jpg","infra-02.jpg","infra-03.jpg","infra-04.jpg","infra-05.jpg","infra-06.jpg","infra-07.jpg"],
   },
   {
     slug: "bathymetric-hydrographic",
