@@ -185,8 +185,11 @@
   z-index:0;
 }
 .ceo-photo{
-  position:absolute; top:0; right:0; bottom:0;
+  position:absolute; top:50%; right:0;
+  transform:translateY(-50%);
   width:54%;
+  aspect-ratio:4/5;
+  max-height:90%;
   overflow:hidden;
   z-index:1;
 }
@@ -356,7 +359,7 @@
 /* ---------- responsive ---------- */
 @media (max-width:920px){
   .ceo{display:block; min-height:0;}
-  .ceo-photo{position:relative; width:100%; height:420px; inset:auto;}
+  .ceo-photo{position:relative; width:100%; height:420px; aspect-ratio:auto; max-height:none; inset:auto; transform:none;}
   .ceo-photo::after{background:linear-gradient(0deg, #0d1420 0%, transparent 22%);}
   .ceo-copy{max-width:none; padding:40px 24px 56px;}
   .ceo-quote-mark{top:-30px; font-size:110px;}
