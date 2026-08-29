@@ -141,7 +141,7 @@ function renderList() {
     btn.addEventListener("click", () => selectCategory(parseInt(btn.dataset.index, 10)));
     btn.addEventListener("dblclick", () => {
       const cat = PROJECT_CATEGORIES[parseInt(btn.dataset.index, 10)];
-      window.location.href = `sectors/${cat.slug}.html`;
+      window.location.href = `sectors/${cat.slug}`;
     });
   });
 }
@@ -172,7 +172,7 @@ function revealProjSection() {
 const panelEl = document.querySelector(".proj-panel");
 if (panelEl) {
   panelEl.addEventListener("dblclick", () => {
-    window.location.href = `sectors/${PROJECT_CATEGORIES[activeIndex].slug}.html`;
+    window.location.href = `sectors/${PROJECT_CATEGORIES[activeIndex].slug}`;
   });
 }
 
