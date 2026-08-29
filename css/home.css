@@ -171,7 +171,7 @@
 /* ---------- CEO welcome (dark, full-bleed, photo bleeding to the edge) ---------- */
 .ceo{
   position:relative;
-  min-height:680px;
+  min-height:max(600px, calc(72vw + 80px));
   display:flex; align-items:center;
   overflow:hidden;
   background:linear-gradient(135deg, #0d1420 0%, var(--ink) 55%, #1a2433 100%);
@@ -187,8 +187,7 @@
 .ceo-photo{
   position:absolute; top:50%; right:0;
   transform:translateY(-50%);
-  height:min(88%, 620px);
-  width:auto;
+  width:54%;
   aspect-ratio:1086/1448;
   overflow:hidden;
   z-index:1;
