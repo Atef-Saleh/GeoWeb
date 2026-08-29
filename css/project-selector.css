@@ -21,9 +21,8 @@
   flex:1 1 60%;
   background:var(--ink);
   color:#fff;
-  padding:56px 150px 56px 44px;
+  padding:56px 64px 56px 44px;
   display:flex; flex-direction:column; justify-content:center;
-  clip-path:polygon(0 0, 100% 0, 93% 100%, 0% 100%);
   overflow:hidden;
   cursor:pointer;
 }
