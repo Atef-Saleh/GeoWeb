@@ -135,6 +135,7 @@ footer ul li a:hover{color:var(--paper);}
 .footer-map{
   display:block; max-width:220px;
   overflow:hidden;
+  margin-left:-20px;
 }
 .footer-map img{
   width:100%; height:auto; display:block;
