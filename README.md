@@ -38,10 +38,9 @@ Links between pages leave out the `.html` extension, so use a server that suppor
 npx serve .
 ```
 
-## Contributors
+## Author
 
-- [Atef Halaweh](https://github.com/Atef-Saleh)
-- [Afaneh2507](https://github.com/Afaneh2507)
+[Atef Halaweh](https://github.com/Atef-Saleh)
 
 ## Rights
 
